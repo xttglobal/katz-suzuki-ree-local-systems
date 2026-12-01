@@ -17,3 +17,14 @@ keywords:
   - "Fourier local systems"
   - "rigid local systems"
   - "Prym varieties"
+preferred-citation:
+  type: unpublished
+  title: "The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems"
+  authors:
+    - given-names: Julius
+      family-names: Chandler
+      affiliation: XTT
+      orcid: "https://orcid.org/0009-0002-4023-0380"
+  doi: "10.5281/zenodo.24711683"
+  url: "https://doi.org/10.5281/zenodo.24711683"
+  year: 2026

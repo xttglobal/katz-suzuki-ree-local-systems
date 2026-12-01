@@ -1,6 +1,6 @@
 # The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems
 
-Paper: *The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems* (link to be added).
+Paper: *The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems* ([doi:10.5281/zenodo.24711683](https://doi.org/10.5281/zenodo.24711683)).
 
 Julius Chandler, XTT. The results, proofs and Lean formalisation in the paper and in this repository were produced by AI systems in research directed by the author at XTT.
 

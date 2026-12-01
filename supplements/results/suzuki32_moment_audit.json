@@ -1,0 +1,136 @@
+{
+  "status": "SZ32_COMPLETE_DEGREE25_DISTRIBUTION_AUDITED_AND_SL124_EXCLUDED",
+  "extension_degree": 25,
+  "field_size": 33554432,
+  "field_modulus": 33554757,
+  "independently_verified_parameters": 33554432,
+  "direct_sum_checks": [
+    {
+      "walsh_index": 0,
+      "field_parameter": 0,
+      "real": -16384,
+      "imag": -16384
+    },
+    {
+      "walsh_index": 1,
+      "field_parameter": 16863415,
+      "real": 0,
+      "imag": 0
+    },
+    {
+      "walsh_index": 19,
+      "field_parameter": 3258629,
+      "real": 16384,
+      "imag": 16384
+    },
+    {
+      "walsh_index": 314159,
+      "field_parameter": 19589303,
+      "real": 4096,
+      "imag": -4096
+    },
+    {
+      "walsh_index": 1234567,
+      "field_parameter": 11638730,
+      "real": 0,
+      "imag": 0
+    },
+    {
+      "walsh_index": 11184810,
+      "field_parameter": 11255727,
+      "real": 0,
+      "imag": 0
+    },
+    {
+      "walsh_index": 16777216,
+      "field_parameter": 172075,
+      "real": 4096,
+      "imag": -4096
+    },
+    {
+      "walsh_index": 33554431,
+      "field_parameter": 33448154,
+      "real": 0,
+      "imag": 0
+    }
+  ],
+  "characteristic_polynomial_checks": [
+    0,
+    1,
+    19,
+    11184810,
+    16777216,
+    33554431
+  ],
+  "normalized_nonzero_distribution": [
+    {
+      "real": -4,
+      "imag": 0,
+      "count": 32800
+    },
+    {
+      "real": -1,
+      "imag": 0,
+      "count": 8055030
+    },
+    {
+      "real": 0,
+      "imag": -4,
+      "count": 524800
+    },
+    {
+      "real": 0,
+      "imag": 0,
+      "count": 16236015
+    },
+    {
+      "real": 0,
+      "imag": 4,
+      "count": 523775
+    },
+    {
+      "real": 1,
+      "imag": 0,
+      "count": 8182010
+    },
+    {
+      "real": 124,
+      "imag": 0,
+      "count": 1
+    }
+  ],
+  "normalized_zero_value": [
+    0,
+    4
+  ],
+  "fourth_power_sum": 529490416,
+  "empirical_fourth_moment": {
+    "numerator": 17080336,
+    "denominator": 1082401
+  },
+  "SL124_bound": {
+    "M": 2,
+    "Swan_upper": 9533120,
+    "I0_invariants_lower": 9456856,
+    "sqrt_coefficient": 76266,
+    "constant": 9533122
+  },
+  "exact_exclusion": {
+    "positive_residual": 452848430,
+    "squared_positive_gap": 9902254349450308
+  },
+  "inference": "The published Sz(32)/SL(124) dichotomy implies geometric monodromy Sz(32).",
+  "qualifications": [
+    "Uses published sheaf properties, moment estimates, and group dichotomy.",
+    "Decides the published case q=32 only."
+  ],
+  "input_sha256": {
+    "src/compute_suzuki32_moment.cpp": "a15f469b968d23686846ae7c94428cd67cb90a8d532017b6bd605ee8f7610ac8",
+    "src/audit_suzuki32_moment.py": "04ea7004f1c0affe7e25969a8e8cde3e9fca1d71ddc42ed9ea02500b8465bf67",
+    "src/audit_witt_airy.py": "38f48bd2cf66e7559b4ec531f7ab652ec2cf11946242943163b5f180313ae2bf",
+    "SUZUKI32_MOMENT_PROTOCOL.md": "2bcbdbadfd4631189bb707948a13e5d990a3b79ceaed29f3fc9a7cbfbb7144ae",
+    "results/suzuki32_degree25_spectrum.tsv": "a9f171d42475f882d590071352142b4116c6b2cf98e08f1af42bd36ea4a129d3",
+    "results/suzuki32_degree25_entries.tsv": "c9a6b74f7984ea3fd518d30447276613e6644c0f9ba133838df81a29fdd38421",
+    "sources/exponential_sums/suzuki_witt_2024.pdf": "0948e808ca5d3a8bcb53041e7e5f8e4c508de976a8635c5ea1f7ccddfaa619d3"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "SZ128_CONSERVATIVE_MOMENT_EXCLUSION_CHECKED",
+  "degree": 35,
+  "field_size": 34359738368,
+  "suzuki_parameter": 128,
+  "rank": 1016,
+  "kummer_degree": 113,
+  "input_parameters": 2147483648,
+  "frobenius_saturated_parameters": 27999353274,
+  "independent_cyclic_hit_distribution": true,
+  "independent_direct_sum_checks": 7,
+  "normalized_saturated_distribution": [
+    {
+      "real": {
+        "numerator": -1016,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "count": 1
+    },
+    {
+      "real": {
+        "numerator": -1,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "count": 6951466277
+    },
+    {
+      "real": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": -8,
+        "denominator": 1
+      },
+      "count": 109364780
+    },
+    {
+      "real": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "count": 13889649242
+    },
+    {
+      "real": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 8,
+        "denominator": 1
+      },
+      "count": 109390550
+    },
+    {
+      "real": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "count": 6937777749
+    },
+    {
+      "real": {
+        "numerator": 8,
+        "denominator": 1
+      },
+      "imag": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "count": 1704675
+    }
+  ],
+  "fourth_sum_lower_bound": {
+    "numerator": 1982445874042,
+    "denominator": 1
+  },
+  "second_sum_lower_bound": {
+    "numerator": 27999716602,
+    "denominator": 1
+  },
+  "conservative_SL_bound": {
+    "Swan_upper": 9438948864,
+    "inertia_zero_lower": 9429667696,
+    "sqrt_coefficient": 9281170,
+    "constant": 9438948866
+  },
+  "conservative_exclusion": {
+    "excess": {
+      "numerator": 1904287448440,
+      "denominator": 1
+    },
+    "squared_gap": {
+      "numerator": 666558817989699812878400,
+      "denominator": 1
+    },
+    "passed": true
+  },
+  "sharper_bound_exclusion": {
+    "excess": {
+      "numerator": 1913726397306,
+      "denominator": 1
+    },
+    "squared_gap": {
+      "numerator": 702596855449376318502436,
+      "denominator": 1
+    },
+    "passed": true
+  },
+  "input_sha256": {
+    "src/suzuki_partial_moment.cpp": "9cc4c7c8f645a4ccfd8070408297f393ec4a5e45b19f1efacf9d7f86a7b85f39",
+    "src/suzuki_partial_config.py": "37a47a0eb5f8411a944b6a490e7c6f641e48d16adb127c4acc3aa7d33b585636",
+    "src/suzuki_partial_certificate.py": "481a1cceec623f42ac1aa6bdd446b0e4a795b6ca6461b38624cfc96404e12db7",
+    "src/suzuki_partial_full_control.cpp": "d1393506b0f589d9f4a4e08ab691205944d8179ab7ccc72c2fce64187fcfd35d",
+    "SUZUKI128_PARTIAL_MOMENT_PROTOCOL.md": "7051a53631893711ea2f9b06bf95a20fab300afac2a3411755c84246abf1e17c",
+    "data/suzuki_partial_field_35.json": "b93b1afe37535b6b26d3ad4a1501f644d0b9f289099abcf8a03453a247396040",
+    "data/suzuki_partial_field_35.txt": "b5d5210208a6f853495dfa5762b6c2f339044bfad1ef0e57bec5c81d04137f3b",
+    "results/suzuki128_partial35_spectrum.tsv": "bfec5aa16c7b232b6fb973716ed9efd3e07a4659d5b53f9507ca772b059a6568",
+    "results/suzuki128_partial35_entries.tsv": "ae64fe41a64e78272b41cbc2e4aee361e68606f4a1c48ac336009748d750582c",
+    "results/suzuki_uniform_partial_audit_hits_35.tsv": "94bc570db55dbabfc64f70cedd299aa4b86563695e1e0fdb4e9360f884f250ee",
+    "sources/exponential_sums/suzuki_witt_2024.pdf": "0948e808ca5d3a8bcb53041e7e5f8e4c508de976a8635c5ea1f7ccddfaa619d3",
+    "results/suzuki_uniform_partial_audit_35.tsv": "7ea115d8718014a55deffdb487f745549365be3b3518a31eed1d54465654e9b8",
+    "src/suzuki_uniform_partial_audit.cpp": "c79727a1e498de800080303df36f9737406c2711812d7391d0b251ff4acaa089",
+    "src/suzuki_uniform_partial_audit_config.py": "f7dea932eca7841227c44233025c2957678090510e885135409b74d6b2b059ec",
+    "results/suzuki_uniform_partial_audit_config_35.json": "f5360139c681abdc8a1050f8e643f94621a13f83654f14b0f6156d691587288a"
+  },
+  "qualifications": [
+    "Uses published sheaf purity, ramification, and Sz(q)/SL(rank) dichotomy.",
+    "A partial Fourier table plus exact Frobenius saturation supplies a rigorous lower bound.",
+    "Independent full Sz(32) restriction and seven full-field direct sums are controls, not a second full degree-35 transform.",
+    "Concerns this value of q only; no statement uniform in q is inferred."
+  ]
+}

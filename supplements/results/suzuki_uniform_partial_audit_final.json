@@ -1,0 +1,79 @@
+{
+  "status": "INDEPENDENT_CHECKS_PASSED",
+  "scope": "Independent seven full direct sums, field/form reconstruction, saturation-count DP, and scalar inequality; see mathematical proof separately",
+  "degree": 35,
+  "Q": 34359738368,
+  "selected_parameters": 2147483648,
+  "saturated_parameters": 27999353274,
+  "exact_partial_fourth_sum": 1982445874042,
+  "added_zero_parameter_fourth": 4096,
+  "exact_full_fourth_lower_bound": 1982445878138,
+  "trace_one": [
+    "-1016",
+    "0"
+  ],
+  "A0": 9281170,
+  "sharpened_excess": 1913726401402,
+  "sharpened_squared_margin": 702596871126622982010404,
+  "sharpened_exclusion": true,
+  "conservative_excess": 1904287448440,
+  "conservative_squared_margin": 666558817989699812878400,
+  "conservative_exclusion": true,
+  "direct_checks": [
+    {
+      "free_index": 0,
+      "real": 0,
+      "imag": 0,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 1,
+      "real": 131072,
+      "imag": -131072,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 19,
+      "real": -131072,
+      "imag": 131072,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 314159,
+      "real": -131072,
+      "imag": 131072,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 715827882,
+      "real": -131072,
+      "imag": 131072,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 1073741824,
+      "real": 131072,
+      "imag": -131072,
+      "direct_sum_matches": true
+    },
+    {
+      "free_index": 2147483647,
+      "real": -133169152,
+      "imag": 133169152,
+      "direct_sum_matches": true
+    }
+  ],
+  "source_hashes": {
+    "src/suzuki_uniform_partial_audit.cpp": "c79727a1e498de800080303df36f9737406c2711812d7391d0b251ff4acaa089",
+    "src/suzuki_uniform_partial_audit_config.py": "f7dea932eca7841227c44233025c2957678090510e885135409b74d6b2b059ec",
+    "src/suzuki_uniform_partial_audit_hits.cpp": "14e8a0b868491b133ecaae9bfac22dfde70aa08df850e00a8f12db76803bac60",
+    "src/suzuki_uniform_partial_audit_multiply.cpp": "dffdbe28af6f5bb8c98e0e8823118d2b26eda6cf6f259ee227bbb764bf5a5123",
+    "src/suzuki_uniform_partial_audit_finalize.py": "800bc13be8970e92f1aba9b8347f5691af998a10ff597c3e3128b87e594dc752",
+    "results/suzuki_uniform_partial_audit_config_35.json": "f5360139c681abdc8a1050f8e643f94621a13f83654f14b0f6156d691587288a",
+    "data/suzuki_uniform_partial_audit_35.txt": "2564f854f24cfe52ead0402daab128619c8a317c5da956f98dcfd8e0eed2e081",
+    "results/suzuki_uniform_partial_audit_35.tsv": "7ea115d8718014a55deffdb487f745549365be3b3518a31eed1d54465654e9b8",
+    "results/suzuki_uniform_partial_audit_hits_35.tsv": "94bc570db55dbabfc64f70cedd299aa4b86563695e1e0fdb4e9360f884f250ee",
+    "results/suzuki128_partial35_spectrum.tsv": "bfec5aa16c7b232b6fb973716ed9efd3e07a4659d5b53f9507ca772b059a6568",
+    "results/suzuki128_partial35_entries.tsv": "ae64fe41a64e78272b41cbc2e4aee361e68606f4a1c48ac336009748d750582c"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "degree": 35,
+  "n": 3,
+  "modulus": 34359741605,
+  "field_irreducibility_checked": true,
+  "irreducibility_degree_prime_factors": [
+    5,
+    7
+  ],
+  "primitive_element": 2,
+  "multiplicative_order": 34359738367,
+  "multiplicative_order_prime_factors": [
+    31,
+    71,
+    127,
+    122921
+  ],
+  "exponent": 113,
+  "multiplier": 185652492,
+  "quadratic_diagonal": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    3,
+    2,
+    0,
+    2,
+    0,
+    0,
+    2,
+    0,
+    1,
+    2
+  ],
+  "quadratic_polar": [
+    8623489025,
+    17353587352,
+    26968253248,
+    30738006418,
+    27851035146,
+    2081534528,
+    10069207460,
+    9366424650,
+    4883089484,
+    24775065654,
+    6032365696,
+    23708947906,
+    32194022450,
+    5322080358,
+    316152012,
+    359808622,
+    28064094832,
+    7130875206,
+    14498137876,
+    7671807446,
+    21128864290,
+    6850656844,
+    7805194374,
+    13405083136,
+    14946053380,
+    27909969287,
+    1249951412,
+    2814062842,
+    2212556912,
+    9849681336,
+    17840215668,
+    410716672,
+    8622325512,
+    30660694237,
+    9698351646
+  ],
+  "parameters": [
+    {
+      "free_index": 0,
+      "dual_normal_word": 1043,
+      "polynomial_linear_mask": 2727813286
+    },
+    {
+      "free_index": 1,
+      "dual_normal_word": 1047,
+      "polynomial_linear_mask": 8052302601
+    },
+    {
+      "free_index": 19,
+      "dual_normal_word": 1183,
+      "polynomial_linear_mask": 5710545633
+    },
+    {
+      "free_index": 314159,
+      "dual_normal_word": 5027199,
+      "polynomial_linear_mask": 20395221537
+    },
+    {
+      "free_index": 715827882,
+      "dual_normal_word": 11453246811,
+      "polynomial_linear_mask": 6136197305
+    },
+    {
+      "free_index": 1073741824,
+      "dual_normal_word": 17179870227,
+      "polynomial_linear_mask": 23288758745
+    },
+    {
+      "free_index": 2147483647,
+      "dual_normal_word": 34359738367,
+      "polynomial_linear_mask": 8623489025
+    }
+  ],
+  "checked_quadratic_entries": 1260,
+  "source_sha256": "b93b1afe37535b6b26d3ad4a1501f644d0b9f289099abcf8a03453a247396040"
+}

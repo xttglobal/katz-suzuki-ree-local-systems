@@ -1,0 +1,111 @@
+{
+  "degree": 25,
+  "n": 2,
+  "modulus": 33554757,
+  "field_irreducibility_checked": true,
+  "irreducibility_degree_prime_factors": [
+    5
+  ],
+  "primitive_element": 2,
+  "multiplicative_order": 33554431,
+  "multiplicative_order_prime_factors": [
+    31,
+    601,
+    1801
+  ],
+  "exponent": 25,
+  "multiplier": 325,
+  "quadratic_diagonal": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0
+  ],
+  "quadratic_polar": [
+    9043969,
+    32152400,
+    30257408,
+    16530704,
+    25798794,
+    25322560,
+    22743330,
+    14852368,
+    6351054,
+    15984642,
+    12064808,
+    19535706,
+    12659726,
+    6624188,
+    754464,
+    30950294,
+    6451796,
+    5196515,
+    14819340,
+    17484895,
+    21005896,
+    4534154,
+    28816334,
+    29660863,
+    14190710
+  ],
+  "parameters": [
+    {
+      "free_index": 0,
+      "dual_normal_word": 1043,
+      "polynomial_linear_mask": 24840934
+    },
+    {
+      "free_index": 1,
+      "dual_normal_word": 1047,
+      "polynomial_linear_mask": 19795777
+    },
+    {
+      "free_index": 19,
+      "dual_normal_word": 1183,
+      "polynomial_linear_mask": 2754113
+    },
+    {
+      "free_index": 314159,
+      "dual_normal_word": 5027199,
+      "polynomial_linear_mask": 32286753
+    },
+    {
+      "free_index": 699050,
+      "dual_normal_word": 11185499,
+      "polynomial_linear_mask": 17152942
+    },
+    {
+      "free_index": 1048576,
+      "dual_normal_word": 16778259,
+      "polynomial_linear_mask": 28732721
+    },
+    {
+      "free_index": 2097151,
+      "dual_normal_word": 33554431,
+      "polynomial_linear_mask": 9043969
+    }
+  ],
+  "checked_quadratic_entries": 650,
+  "source_sha256": "df671807ddd8a3d5cddc161a6de6643d12b8cc6531ec048ea77e6723befd445c"
+}

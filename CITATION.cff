@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalisation, please cite the paper and this repository."
+title: "The Suzuki and Ree groups as geometric monodromy groups of Katz’s local systems: Lean formalisation"
+authors:
+  - given-names: Julius
+    family-names: Chandler
+    affiliation: XTT
+    orcid: "https://orcid.org/0009-0002-4023-0380"
+repository-code: "https://github.com/xttglobal/katz-suzuki-ree-local-systems"
+license: Apache-2.0
+version: "1.0.0"
+date-released: 2026-12-01
+keywords:
+  - "Suzuki groups"
+  - "Ree groups"
+  - "geometric monodromy"
+  - "Fourier local systems"
+  - "rigid local systems"
+  - "Prym varieties"

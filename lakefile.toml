@@ -1,6 +1,6 @@
 name = "KatzSuzukiRee"
-version = "1.0.0"
-defaultTargets = ["KatzSuzukiRee"]
+version = "2.0.0"
+defaultTargets = ["KatzSuzukiRee", "Full"]
 
 [[require]]
 name = "mathlib"
@@ -671,3 +671,9 @@ globs = [
 [[lean_lib]]
 name = "AdicSpaces"
 roots = ["«Adic spaces»"]
+
+# Version 2 (December 2026): the proofs that remove the paper-specific comparisons from
+# Theorem 1, and the endpoints in Full/Assembly. See README.md and HYPOTHESES.md.
+[[lean_lib]]
+name = "Full"
+globs = ["Full.+"]

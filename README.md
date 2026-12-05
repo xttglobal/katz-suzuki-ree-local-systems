@@ -1,14 +1,49 @@
 # The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems
 
-Paper: *The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems* ([doi:10.5281/zenodo.24711683](https://doi.org/10.5281/zenodo.24711683)).
+Paper: *The Suzuki and Ree groups as geometric monodromy groups of Katz's local systems* ([doi:10.5281/zenodo.24711682](https://doi.org/10.5281/zenodo.24711682), all versions).
 
 Julius Chandler, XTT. The results, proofs and Lean formalisation in the paper and in this repository were produced by AI systems in research directed by the author at XTT.
 
-Lean 4 formalisation for the paper of this title. For every `n ≥ 1`, Lean derives the geometric
-monodromy groups `Sz(2^(2n+1))` and `Ree(3^(2n+1))` of Katz's original affine Fourier sheaves from
-explicitly stated standard results and from one comparison that is not yet formalised, the
-nearby-cycles comparison on the chart models, stated once for each family (see Scope), and it proves
-Theorem 2, the defining-field Ree trace formula and its frequency table, outright.
+Lean 4 formalisation for the paper of this title, version 2. For every `n ≥ 1`, Lean proves that the
+geometric monodromy groups of Katz's original affine Fourier sheaves are `Sz(2^(2n+1))` and
+`Ree(3^(2n+1))` (Theorem 1). The proof takes 23 standard published results as explicit hypotheses,
+listed with their sources in `HYPOTHESES.md`; none of them is specific to the paper. From standard
+results Lean also proves the Ree coordinate of §1 (the arithmetic comparison over `𝔽_q`, with
+arithmetic image `Ree(q)`), the statements on the Pryms of the Ree curves over finite fields, and
+Theorem 2 read as a Frobenius trace on Katz's sheaf. Theorem 2 for the exponential sums, its
+frequency table, the rounding rule and the subfield statement are proved outright, with no hypothesis.
+
+Not formalised:
+
+- the passage from closed fibres to the generic fibre in "every geometric Prym fibre has slope 1/2"
+  (N1 in `HYPOTHESES.md` §6). It uses the paper's relative Prym family. Lean proves the statement at
+  every closed fibre.
+- that the supersingular elliptic curve in the Prym isogeny can be taken to be `y² = x³ − x` (Tate's
+  Thm 1). Lean proves isogeny with a power of some supersingular elliptic curve.
+
+## Changes from version 1
+
+Version 1 (1 December 2026, tag `v1.0.0`) derived Theorem 1 from standard results together with one
+comparison per family that is the paper's own and was not formalised: `SmoothNearbyCyclesComparison`
+for Suzuki and `SignedFiniteAdicTorsorComparison` for Ree, the nearby-cycles comparison on the chart
+models. The Prym statements took the same comparison through `ReeLocalComparisonAt`. Version 2:
+
+- removes both comparisons. For each component of the reduction, an explicit model over the
+  valuation ring of a complete algebraically closed field is constructed and proved proper in Lean,
+  and the charts of the generic curve are mapped into these models (`Full/ComponentModel/`). The
+  cohomological inputs that remain are standard. New endpoints: `reeMainTheorem` and
+  `suzukiMainTheorem`.
+- proves `ReeLocalComparisonAt` (`reeLocalComparisonAt_proved`) and gives new endpoints for the rest of
+  §1 and for Theorem 2 as a stalk trace.
+- proves seven standard hypotheses of version 1, or every use of them, derives four more from
+  hypotheses shared with the other family, and replaces `PointedLisseFunctoriality` by
+  `CanonicalPointedRealization`, which is equivalent to it as an existence statement.
+- checks the sign convention of the trace-formula hypothesis against the library's own
+  Artin–Schreier sheaf (`stalkFrobenius_trace_eq`).
+- corrects citations in module docstrings (comment-only; `HYPOTHESES.md` §5) and adds two
+  independent checks to `supplements/`.
+
+The version-1 modules and endpoints are otherwise unchanged and remain in the library.
 
 ## Build
 
@@ -18,10 +53,11 @@ lake build
 lake env lean Axioms.lean
 ```
 
-`lake build` compiles the 3,469 modules of this library on top of Mathlib; expect an hour or more on
-six cores. `Axioms.lean` is not part of the default target; it imports the root module
-`KatzSuzukiRee`, which imports the modules of all results below, and prints the axioms used by each
-of their declarations. To replay every module's proofs in the Lean kernel after the build, run
+`lake build` compiles the 3,666 modules of the libraries `KatzSuzukiRee` (version 1) and `Full`
+(version 2) on top of Mathlib; expect an hour or more on
+eight cores. `Axioms.lean` is not part of the default target; it
+imports both libraries and prints the axioms used by every declaration in the tables below. To replay
+every module's proofs in the Lean kernel after the build, run
 
 ```sh
 find . -path ./.lake -prune -o -name Axioms.lean -prune -o -name '*.lean' -print | sed 's#^\./##; s#\.lean$##' | awk -F/ '{n=""; for(i=1;i<=NF;i++){p=$i; if(p ~ / /) p="«" p "»"; n=(i==1?p:n "." p)} print n}' | xargs -d '\n' -n 100 lake env leanchecker -v
@@ -32,30 +68,58 @@ modules compile together. `VERIFY.md` records the build, the axiom check and the
 
 ## Results
 
+Version 2. Every hypothesis of these declarations is listed in `HYPOTHESES.md`.
+
 | Result in the paper | Lean declaration | File |
 |---|---|---|
-| Theorem 1, characteristic two: the image is `Sz(q)` | `Suzuki.GrossMonodromy.katzSuzukiAffineImageFromProperSupport` | `SuzukiKatzAffineProperSupportEndpoint.lean` |
-| Theorem 1, characteristic three: the image is `Ree(q)` | `Ree.RationalEquationField.katzOriginalReeGeometricMonodromyOfAdicTorsorsAndEtaleExcision` | `ReeGeometricMonodromyFromEtaleBoundary.lean` |
-| §1, Pryms of the Ree curves: the Frobenius polynomial is that of `F_t ⊕ (-1)^m F_t` | `Ree.RationalEquationField.katzReePrym_fourierPolynomial` | `ReePrymWeilFourierAction.lean` |
-| §1, Pryms of the Ree curves: dimension `D`, point count, Frobenius power, isogeny with `E^D` | `Ree.RationalEquationField.katzReePrym_definingField` | `ReePrymWeilGlobal.lean` |
-| §1, every geometric Prym fiber has slope 1/2 | `Ree.RationalEquationField.katzReePrym_closedNewtonLocus` | `ReePrymWeilGlobal.lean` |
+| Theorem 1, characteristic two: the image is `Sz(q)` | `Suzuki.GrossMonodromy.suzukiMainTheorem` | `Full/Assembly/MainTheorem.lean` |
+| Theorem 1, characteristic three: the image is `Ree(q)` | `Ree.RationalEquationField.reeMainTheorem` | `Full/Assembly/MainTheorem.lean` |
+| §1, the Ree coordinate: arithmetic comparison over `𝔽_q`, arithmetic image `Ree(q)` | `Ree.RationalEquationField.reeDefiningFieldArithmeticMain` | `Full/Assembly/ReePrymMain.lean` |
+| §1, Pryms of the Ree curves: dimension `D`, point count, Frobenius power, isogeny with a power of a supersingular elliptic curve | `Ree.RationalEquationField.reePrymDefiningFieldMain` | `Full/Assembly/ReePrymMain.lean` |
+| §1, Pryms of the Ree curves: the Frobenius polynomial is that of `F_t ⊕ (-1)^m F_t` | `Ree.RationalEquationField.reePrymFourierPolynomialMain` | `Full/Assembly/ReePrymMain.lean` |
+| §1, every geometric Prym fibre has slope 1/2 (the generic fibre needs N1, see above) | `Ree.RationalEquationField.reePrymClosedNewtonLocusMain` | `Full/Assembly/ReePrymMain.lean` |
+| Theorem 2 as a stalk trace: `Tr(Frob_t) = β^(2n+1) (#{y : y^2 + y^(3h) = 1 - t} - 1)` | `Ree.RationalEquationField.reeTheorem2_stalkTrace` | `Full/Assembly/ReeTheorem2Sheaf.lean` |
 | Theorem 2, pointwise formula `T(t) = #{y : y^2 + y^(3h) = 1 - t} - 1` | `Ree.DefiningField.katz_ree_trace` | `ReeTrace.lean` |
 | Theorem 2, table of frequencies | `Ree.DefiningField.definingField_table` | `ReeTable.lean` |
 | §2, why rounding is exact | `Ree.DefiningField.rounded_definingField_traceFrequency` | `ReeTraceRounding.lean` |
 | §2, restriction to subfields | `Ree.DefiningField.subfield_table` | `ReeSubfieldTraces.lean` |
+| The sign convention of the trace-formula hypothesis | `ReeASFrobeniusSign.stalkFrobenius_trace_eq` | `Full/Assembly/ReeASFrobeniusSign.lean` |
+| Version 1's Prym input is a theorem | `Ree.RationalEquationField.reeLocalComparisonAt_proved` | `Full/Assembly/ReePrymMain.lean` |
+
+The four Theorem 2 rows are unchanged from version 1. The version-1 endpoints below remain proved.
+They take the paper's comparisons as hypotheses, and their scope is described in the README of tag
+`v1.0.0`.
+
+| Result in the paper | Version-1 declaration | File |
+|---|---|---|
+| Theorem 1, characteristic two | `Suzuki.GrossMonodromy.katzSuzukiAffineImageFromProperSupport` | `SuzukiKatzAffineProperSupportEndpoint.lean` |
+| Theorem 1, characteristic three | `Ree.RationalEquationField.katzOriginalReeGeometricMonodromyOfAdicTorsorsAndEtaleExcision` | `ReeGeometricMonodromyFromEtaleBoundary.lean` |
+| §1, Prym Frobenius polynomial | `Ree.RationalEquationField.katzReePrym_fourierPolynomial` | `ReePrymWeilFourierAction.lean` |
+| §1, Prym dimension, point count, Frobenius power, isogeny | `Ree.RationalEquationField.katzReePrym_definingField` | `ReePrymWeilGlobal.lean` |
+| §1, slope 1/2 | `Ree.RationalEquationField.katzReePrym_closedNewtonLocus` | `ReePrymWeilGlobal.lean` |
+
+`Full/Assembly/Theorem1.lean`, `ReeHeadline.lean` and `SuzukiHeadline.lean` are intermediate
+endpoints on the way to `MainTheorem.lean`. `Theorem1.lean` takes a proper chart model for each family
+as a hypothesis, and `MainTheorem.lean` replaces it by the component models.
 
 ## Contents
 
-The sources are the import closure of the modules above: the top-level modules of the Katz
-development, the `Ladic`, `Ree` and `Suzuki` library modules they use, and two upstream Apache-2.0
-libraries, `FormalSchemes` (LANA Project, formal-schemes, commit
-`e58ecf04554f14c8d1cc2753136f9d785525df5a`) and `Adic spaces` (C. Birkbeck's Adic Spaces in AINTLIB,
-commit `21a80320079cafe776db1bc51e427f1fe36099a8`). The upstream files are unmodified and keep their
-own headers. AINTLIB had no licence file at the pinned commit; `Adic spaces/LICENSE` is the Apache-2.0
+The version-1 sources (`KatzSuzukiRee`) are the top-level modules of the Katz development, the
+`Ladic`, `Ree` and `Suzuki` library modules they use, and two upstream Apache-2.0 libraries,
+`FormalSchemes` (LANA Project, formal-schemes, commit `e58ecf04554f14c8d1cc2753136f9d785525df5a`) and
+`Adic spaces` (C. Birkbeck's Adic Spaces in AINTLIB, commit
+`21a80320079cafe776db1bc51e427f1fe36099a8`). The upstream files are unmodified and keep their own
+headers. AINTLIB had no licence file at the pinned commit; `Adic spaces/LICENSE` is the Apache-2.0
 licence that upstream added later (commit `1c1c746`, 31 July 2026). `Ladic/LargeSetSheafPullback.lean`
 and `Suzuki/AdicHensel.lean` keep their Mathlib attributions. `Adic spaces/ContinuousValuations.lean`
 contains one upstream `sorry` (`Valuation.isContinuous_iff_setOf_ge_isOpen`); no declaration in the
-table depends on it.
+tables depends on it.
+
+`Full/` holds the version-2 modules: the component models and chart maps (`ComponentModel`,
+`CurveModel`, `ChartModel`), the proofs of former hypotheses (`Mathlib`, `Different`, `Groups`,
+`Etale`, `Henselian`, `Fundamental`, `Lisse`), the wiring into the version-1 routes
+(`SuzukiEndpoint`, `SuzukiChartImage`, `SuzukiIntegration`, `ReeChartImage`, `ReeChartImageModel`,
+`ReeIntegration`) and the endpoints (`Assembly`).
 
 Several module and declaration names carry labels:
 
@@ -70,145 +134,90 @@ Several module and declaration names carry labels:
   or ramification input or a fact about Gross's plane cover.
 
 `supplements/` holds the paper's Supplements A–E and C1, the protocols, data and results of the two
-Suzuki fourth-moment calculations, and their C++ and Python sources (see `supplements/README.md`).
+Suzuki fourth-moment calculations, their C++ and Python sources, and two independent checks for the
+Ree family (see `supplements/README.md`).
 
 ## Scope
 
-The two parts of Theorem 1 and the Prym statements are implications. Each hypothesis is a Lean
-proposition passed as an explicit argument, not an axiom; a few further arguments are choices of
-data, listed below. For Theorem 1, every hypothesis but one per family states a standard published
-result in the library's sheaf and fundamental-group language; the remaining one is the local
-comparison on the chart models, which is not yet formalised. The conclusions identify the image up
-to group isomorphism and prove that its matrix points are Zariski closed; the comparison of
+Theorem 1 and the statements of §1 are implications. Each hypothesis is a Lean proposition passed as
+an explicit argument, not an axiom; a few further arguments are choices of data. `HYPOTHESES.md`
+lists every hypothesis of every version-2 endpoint: what it says, its source, whether it is one
+published statement, a special case of one, a composite of several, or a property of a published
+construction, and the audit notes. The audits were done by AI systems; no human referee has reviewed
+them.
+
+**Theorem 1.** Every hypothesis of `suzukiMainTheorem` and of `reeMainTheorem` is a standard
+published result. There are 23 distinct ones (15 for Ree, 19 for Suzuki, 11 shared). They need
+ℓ-adic and étale foundations that Mathlib does not have: proper base change, the Fourier transform,
+rigidity, Galois categories of schemes. Several are composites of published results rather than
+single published statements, and `HYPOTHESES.md` names each derivation. Among them are Katz,
+*Rigid Local Systems*, Thm 3.0.2 and Thm 5.0.2 (physical rigidity), the polynomial Fourier rank and
+trace theorem of Katz–Rojas-León–Tiep, Suzuki's two characters of `Sz(q)` of degree `D`, and the
+property of the
+Bhatt–Scholze construction that attaches a representation of `π₁` to a lisse sheaf on its fibre
+functor (`CanonicalPointedRealization`, status K: a property of the construction in Bhatt–Scholze
+§7.4, not a numbered theorem).
+
+**What replaced the paper's comparisons.**
+- For each component of the reduction, an explicit model over the valuation ring of a complete
+  algebraically closed field is constructed and proved proper: an Artin–Schreier model
+  `W³ − W = F(Z)` over `ℙ¹` for each Ree component, and a two-level Artin–Schreier–Witt model for
+  each Suzuki leaf. The closed fibre of each is the residue curve plus a unibranch cusp, and its
+  normalisation is proved to be integral, universally injective and surjective. The charts of the
+  generic curve are mapped into these models explicitly.
+- The cohomological inputs are standard: topological invariance of étale cohomology under universal
+  homeomorphisms (Stacks 03SI with 04DF), proper base change over a Henselian base (Stacks 0A5G),
+  Gabber's affine analogue (Stacks 09ZI), the torsor interpretation of `H¹`, and finiteness. The
+  Suzuki family also uses the surjectivity of pullback to the normalisation on `H¹`.
+- Two chart identities concern this library's scalar-extension isomorphisms, which are defined by a
+  cast along a phase equation; a naive kernel check of such an identity does not finish. The
+  computation is done in lemmas generic in the isomorphism, and at concrete instances the tactic
+  `kernel_bridge` (`Full/Mathlib/KernelBridge.lean`) moves between statements only along unapplied
+  equalities. Neither changes any mathematics (`HYPOTHESES.md` §4).
+
+**Proved in Lean and removed from the endpoints:** `LaurentCompletionTheory`,
+`TotallyRamifiedDifferentFormula`, `SmoothProperCurveModelUniqueness`, `CompleteValuationTheory`,
+`IsometricAutomorphismExtension`, `BorelDegreeBound` and `EtaleFinitePointOpenClosedExactness`. For
+`CompleteValuationTheory`, `IsometricAutomorphismExtension` and `BorelDegreeBound`, every use is
+proved; the general statements are not proved and are no longer needed. The three Ree-only
+fundamental-group inputs of version 1 are now derived from the Suzuki-side
+`ConnectedRegularCoverSubgroup`, `FrobeniusFactorEtaleInvariance` and
+`NormalOpenFundamentalSurjectivity`, and `IntegralCurveBettiGenus` from `ProperCurveIntegralBetti`.
+`HenselianFiniteEtaleEquivalence` and `FiniteCyclicAffineTorsorRealization` were used only with the
+Ree comparison and left with it.
+
+**`PointedLisseFunctoriality` replaced** by `Katz.FullLisse.CanonicalPointedRealization`. Three of
+the old fields are now proved. `Katz.FullLisse.nonempty_canonical_iff` shows the two are equivalent
+as existence statements, so nothing stronger is assumed.
+
+**The rest of the paper.** The endpoints in `Full/Assembly/ReePrymMain.lean` take the hypotheses of
+`reeMainTheorem` and, depending on the statement, up to nine more standard results (P1–P9 in
+`HYPOTHESES.md` §6): Ward's character table, étale paths, the fundamental exact sequence (Stacks
+0BTX), Weil's theorem for curves, the norm on Picard groups, the Picard–Tate–Weil comparison,
+representability of the Prym, the rank of the Tate module and Tate's isogeny theorem.
+`reeTheorem2_stalkTrace` takes only the polynomial Fourier rank and trace theorem. Its sign convention
+is the one `stalkFrobenius_trace_eq` checks against the library's Artin–Schreier sheaf and stalk
+operator.
+
+**The generic fibre (N1).** `reePrymClosedNewtonLocusMain` takes a closed set `Z` of the parameter
+line that contains every algebraic parameter at which the finite-field Prym conclusions hold, and
+proves that `Z` contains the point of every parameter in every field extension, including the generic
+point; the finite-field conclusions are proved at every algebraic parameter. That the supersingular
+Newton locus of the paper's relative Prym is such a set is not formalised. Grothendieck–Katz
+closedness is standard, but the family (smooth and proper, with the Prym summand cut out by `1 − ι`)
+is the paper's own computation, and Mathlib has no relative Picard schemes, abelian schemes over a
+base or Newton polygons in which to state it.
+
+**Conventions.** The étale-cohomology citations are read in the library's pro-étale cohomology
+through the comparison of Bhatt–Scholze, Cor. 5.1.6 (Stacks Tag 099W). The conclusions identify the
+image up to group isomorphism and prove that its matrix points are Zariski closed; the comparison of
 representations takes place inside the proof, by rigidity.
 
-**Theorem 1, Suzuki** (`katzSuzukiAffineImageFromProperSupport`, for `ℓ ≠ 2`). Conclusion: for the
-pointed realization of Katz's original affine Witt–Airy sheaf at the marked Kummer point, there is a
-constant `γ` such that the image `H` satisfies `geometricMatrixPoints (D n) H = H` and `H ≃* G n`
-(`Sz(q)`).
-
-- Not yet formalised: `Katz.GaussChartSpecialization.SmoothNearbyCyclesComparison` (field `nearby` of
-  `ProperSupportFourierInputs`): a realization of the compact and ordinary specialization square on
-  smooth constant charts that lifts every permitted chart transition to the same diagram.
-- Standard results taken as hypotheses:
-  - `Suzuki.ChartInertia.IsometricAutomorphismExtension`: extension of an isometric automorphism to
-    the algebraic closure and by continuity to its completion (Stacks 0BME, 09EA).
-  - `Katz.CoverCharacter.ProperSupportFibreTheorem`: the degree-one proper-support stalk formula for a
-    finite étale map with constant coefficient (SGA 4 XVII §5.2; Bhatt–Scholze §6.7).
-  - `Suzuki.ReducedWittCompactRank`: `dim H¹_c` of the cyclic-four Witt cover from its upper jumps
-    (Obus–Pries §3.2, Lemma 3.4, with the different formula and Riemann–Hurwitz).
-  - `Suzuki.ProperCurveIntegralBetti`: integral Betti–genus for a smooth proper integral curve over an
-    algebraically closed field.
-  - `Katz.PointedLisseFunctoriality`: pointed equivalence and pullback compatibility for the étale
-    fundamental group on normal affine schemes (Bhatt–Scholze 7.4; SGA 1, Exp. V).
-  - `Suzuki.GrossMonodromy.CompleteValuationTheory`: unique extension of the absolute value of a
-    complete discretely valued field to algebraic extensions; the completed algebraic closure.
-  - `Suzuki.GrossMonodromy.LaurentKummerRamification`: ramification index of a Kummer root of a
-    uniformizer, and Abhyankar's lemma (Stacks 0BRM).
-  - `Suzuki.GrossMonodromy.BorelDegreeBound`: Suzuki's Borel character table has just two characters
-    of degree `D`.
-  - `Suzuki.GrossMonodromy.ExceptionalCharacters`: the two degree-`D` characters of `Sz(q)` and their
-    distinct values on a common Borel element.
-  - `Katz.WittAiry.WittAiryRank`: rank part of the Airy theorem for a polynomial Witt character (AKNOT,
-    §1).
-  - `Katz.WittAiry.WittAirySwan`: the pure-break theorem and integrality of Swan (AKNOT, §1; Laumon).
-  - `Katz.WittAiry.WittAiryPhysicalRigidity`: physical rigidity of the Fourier transform of a rank-one
-    Witt sheaf (Šuch, Prop. 7.4–7.5; Katz, *Rigid Local Systems*, Thm. 5.0.2).
-  - `Suzuki.GrossMonodromy.ConnectedRegularCoverSubgroup`: the stabilizer description from the Galois
-    category theorem (SGA 1 V §7; Stacks 0BND).
-  - `Suzuki.GrossMonodromy.FrobeniusFactorEtaleInvariance`: topological invariance of the étale site
-    for integral surjective radicial morphisms (Stacks 0BAM, 04DY).
-  - `Suzuki.GrossMonodromy.NormalOpenFundamentalSurjectivity`: a dense open of a normal affine scheme
-    induces a surjection on fundamental groups (SGA 1 IX; Stacks §58.11).
-  - `Suzuki.GrossMonodromy.AffineBoundaryInertiaGeneration`: Stacks 0BTD on the normal affine line with
-    one point removed.
-- Data: a valued closure `C : GeometricValuedClosure (grossBaseValue n)` (the completion of an
-  algebraic closure) and a marked Kummer torsor `K : ClosureKummerMark n C`.
-
-**Theorem 1, Ree** (`katzOriginalReeGeometricMonodromyOfAdicTorsorsAndEtaleExcision`, for `ℓ ≠ 3`).
-Conclusion (`originalReeGeometricImageConclusion`): for the pointed realization of Katz's original
-affine Fourier sheaf at the marked Kummer point, scalar-extended to the algebraic closure of the
-coefficient field, the image `H` satisfies `closure points = points` and `H ≃* ReeMatrixGroup n`.
-
-- Not yet formalised: `Ree.RationalEquationField.SignedFiniteAdicTorsorComparison` (argument
-  `comparison`, one for each torsion level `r`): the finite adic comparison on the signed charts,
-  that is, Huber and Hansen comparison, ordinary smooth specialization and its action on finite covers,
-  and the compact transfer identity in Mieda's proof of Theorem 2.8. Lean derives from it the
-  simultaneous lift, equivariance and the rational specialization
-  (`SignedProperRationalSpecialization`).
-- Standard results taken as hypotheses:
-  - `Katz.LaurentCompletionTheory`: existence and uniqueness of the extended absolute value and
-    preservation of residue for the standard completion.
-  - `Katz.PointedLisseFunctoriality`: as above.
-  - `Katz.AnalyticSite.EtaleFinitePointOpenClosedExactness`: the canonical open/closed étale sheaf
-    sequence for a finite disjoint closed boundary (Stacks 095L).
-  - `Katz.GaussChartSpecialization.HenselianFiniteEtaleEquivalence`: equivalence of finite étale
-    algebras under Henselian reduction (Stacks 09ZL).
-  - `Katz.GaussChartSpecialization.FiniteCyclicAffineTorsorRealization`: the finite-torsor
-    interpretation of `H¹` on affine schemes (Stacks 03AG, 03RV, 099R).
-  - `Katz.FiniteCoefficients.ProperFiniteHOne`: finiteness of proper cohomology with finite constant
-    coefficients (Stacks 0GL0, 099R).
-  - `Ree.DefiningField.PrymModel.SmoothProperCurveModelUniqueness`: a dense affine model common to two
-    nonsingular proper curves extends uniquely.
-  - `Ree.DefiningField.PrymModel.TotallyRamifiedDifferentFormula`: Hilbert's different formula at a
-    totally ramified Galois place (Serre, *Local Fields*, IV §1, Prop. 4).
-  - `Ree.DefiningField.PrymModel.OneBranchRiemannHurwitz`: Riemann–Hurwitz for a cover étale over the
-    affine line with a single rational place over infinity.
-  - `Ree.DefiningField.PrymModel.IntegralCurveBettiGenus`: integral `H¹` of a smooth proper connected
-    geometric curve is free of rank twice the genus.
-  - `Katz.CoverCharacter.ProperSupportFibreTheorem`: as above.
-  - `Katz.FiniteTamePowerFilling`: the tame form of Abhyankar's lemma and SGA 1's finite-cover
-    equivalence.
-  - `Katz.PointedPowerCoverSubgroup`: pullback along the degree-`m` power cover embeds its fundamental
-    group as the kernel of a deck map to `μ_m`.
-  - `Katz.AffinePowerFundamentalInvariance`: relative Frobenius of the affine line is a universal
-    homeomorphism with the same geometric étale category.
-  - `Katz.AffineOpenFundamentalSurjectivity`: a connected finite étale cover of the affine line stays
-    connected over the multiplicative open.
-  - `Katz.PolynomialFourier.PolynomialFourierRankTrace`: the polynomial Fourier rank and trace theorem
-    in characteristic three (Katz–Rojas-León–Tiep, §1).
-  - `Katz.PolynomialFourier.QuadraticPolynomialPhysicalRigidity`: physical rigidity for the
-    quadratic-twisted polynomial Fourier sheaf against any finite competitor (Katz, *Rigid Local
-    Systems*, Thm. 5.0.2).
-
-**Pryms of the Ree curves** (`katzReePrym_fourierPolynomial`, `katzReePrym_definingField`,
-`katzReePrym_closedNewtonLocus`). These use the signed comparison over the defining field: Katz's Ree sheaf, twisted by a constant, is
-the pullback of Gross's system by `τ_G = -t^e` (the paper, §1, "The Ree coordinate").
-Their local input is the bundle `Ree.RationalEquationField.ReeLocalComparisonAt` ("local hypotheses
-at the one completed point"). Its field `nearby` is the comparison not yet formalised: either
-`SmoothNearbyCyclesComparison` or `Ree.RationalEquationField.SignedProperRationalSpecialization`, the
-latter being what the Ree route of Theorem 1 derives from `SignedFiniteAdicTorsorComparison`. Its
-other fields, `Ree.LaurentTower.OnePoleArtinSchreierCompactHOne` (compact `H¹` of a one-pole
-Artin–Schreier curve) and `ProperSupportFibreTheorem`, are standard. The other hypotheses are
-standard results. All three statements take `PointedLisseFunctoriality`, `LaurentCompletionTheory`,
-`FiniteTamePowerFilling`, `PointedPowerCoverSubgroup`, `AffinePowerFundamentalInvariance`,
-`AffineOpenFundamentalSurjectivity`, `PolynomialFourierRankTrace` and
-`QuadraticPolynomialPhysicalRigidity` as above, together with
-`Ree.RationalEquationField.WardDegreeDCharacterTable` (Ward's character table),
-`Katz.ConnectedGeometricPointPaths` (étale paths, SGA 1 V, Thm. 4.1) and
-`Katz.AffineGeometricFundamentalExactness` (middle exactness of the geometric fundamental sequence).
-`katzReePrym_fourierPolynomial` adds `Ree.DefiningField.PrymModel.WeilRationalCurveTheorem` (Weil's
-theorem for curves), `Ree.DefiningField.PrymModel.CurvePicardNormTheorem` (norm on Picard groups,
-Stacks 0BCX, 0BD2) and `Ree.DefiningField.PrymModel.PicardTateWeilComparison` (Weil; Tate 1966).
-The other two add `WeilRationalCurveTheorem`, `PicardTateWeilComparison`,
-`TotallyRamifiedDifferentFormula`, `OneBranchRiemannHurwitz`,
-`Ree.DefiningField.PrymModel.CurvePrymRepresentability` (Picard varieties and the Prym, Mumford
-§§1–3), `Ree.DefiningField.PrymModel.AbelianVarietyTateRank` (Tate module of rank `2g`) and
-`Ree.DefiningField.PrymModel.TateScalarIsogenyTheorem` (Tate 1966, Thm. 2). An étale path `mark`
-between two geometric points, and in `katzReePrym_fourierPolynomial` an embedding of the Weil
-coefficient field and a path to the Fourier parameter, are data. `katzReePrym_closedNewtonLocus` also
-takes a closed set `Z` of the parameter line that contains every algebraic parameter at which the
-finite-field Prym conclusions hold, and proves that `Z` contains the point of every parameter in
-every field extension, including the generic point. That the supersingular Newton locus of the
-relative Prym is such a set (Grothendieck–Katz closedness and the fiber identification for the
-relative Jacobian) is the paper's written argument, not formalised.
-
-**Theorem 2 and §2** are proved outright for the explicit exponential sum over any finite field of
-the stated cardinality, with no geometric hypothesis. Its identification with a stalk Frobenius trace
-(the Fourier trace formula) is not formalised. The written stable-reduction and semistable-filtration
-arguments of §1 are not formalised as such: the formal proofs use the chart constructions and the
-comparison inputs above instead. The fourth-moment calculations of Supplements A and B are computer
-calculations, not Lean proofs.
+**Not formalised as such.** The written stable-reduction and semistable-filtration arguments of §1:
+the formal proofs use the component models and chart maps instead. The fourth-moment calculations of
+Supplements A and B are computer calculations, not Lean proofs, and are independent checks of two
+Suzuki cases rather than part of any proof. The `𝔽_{27²}` remark of §2 is checked by
+`supplements/src/check_ree_f729_remark.py`.
 
 ## Versions
 

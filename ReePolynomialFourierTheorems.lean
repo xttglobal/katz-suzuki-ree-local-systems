@@ -121,7 +121,10 @@ theorem katzPolynomialFourier_rank_trace (classicalFourier : PolynomialFourierRa
     exact nativeTrace.trans (congrArg Neg.neg (originalCoefficientSum ℓ t))
 
 /-- Ward's table, over any algebraically closed characteristic-zero
-field, stated for every irreducible representation of the degree. -/
+field, stated for every irreducible representation of the degree.
+Ward, Trans. Amer. Math. Soc. 121 (1966), pp. 87–88; Kemper, Lübeck and
+Magaard, Comm. Algebra 29 (2001), 407–413, identify `ReeMatrixGroup`
+with ²G₂(q). -/
 def WardDegreeDCharacterTable : Prop :=
   ∀ (m : ℕ), 1 ≤ m → ∀ (E : Type) [Field E] [IsAlgClosed E] [CharZero E]
     (r : Suzuki.MonodromyRep (ReeMatrixGroup m) E (D m)),

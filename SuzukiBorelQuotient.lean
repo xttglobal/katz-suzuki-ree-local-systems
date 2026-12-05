@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 /-- Extend an isometric automorphism, first to the algebraic closure with
 the chosen prolongation, then by continuity to its completion. See
-Stacks 0BME, 09EA and the universal property of completion. -/
+Bourbaki, Commutative Algebra VI §8.6, and the universal property of completion. -/
 def IsometricAutomorphismExtension : Prop :=
   ∀ {M Ω : Type} [Field M] [Field Ω] [Algebra M Ω] [IsAlgClosed Ω]
     (v : Valuation Ω NNReal) [v.IsNontrivial] [CompleteSpace (WithAbs (valuationRealAbsoluteValue v))],

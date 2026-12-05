@@ -8,7 +8,7 @@ import ReeCohomologyFinitePullbackLaws
 /-! Gabber's affine proper-base-change theorem (Stacks, Tag 09ZI),
 applied to the finite constant abelian sheaf in degree one.
 The natural comparison with pro-étale cohomology is Stacks, Section 61.19,
-Tag 099R. Both identifications use the geometric pullback. -/
+Tag 099W. Both identifications use the geometric pullback. -/
 noncomputable section
 namespace Katz.GaussChartSpecialization
 open Polynomial Ladic CategoryTheory AlgebraicGeometry Opposite

@@ -8,8 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0002-4023-0380"
 repository-code: "https://github.com/xttglobal/katz-suzuki-ree-local-systems"
 license: Apache-2.0
-version: "1.0.0"
-date-released: 2026-12-01
+version: "2.0.0"
+date-released: 2026-12-05
 keywords:
   - "Suzuki groups"
   - "Ree groups"
@@ -25,6 +25,6 @@ preferred-citation:
       family-names: Chandler
       affiliation: XTT
       orcid: "https://orcid.org/0009-0002-4023-0380"
-  doi: "10.5281/zenodo.24711683"
-  url: "https://doi.org/10.5281/zenodo.24711683"
+  doi: "10.5281/zenodo.24711682"
+  url: "https://doi.org/10.5281/zenodo.24711682"
   year: 2026

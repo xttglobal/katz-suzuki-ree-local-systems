@@ -6,7 +6,7 @@ import SuzukiGrossMonodromyKummerSubgroup
 
 /-! The inverse Kummer coordinate is a dense open in the normal affine
 line. Surjectivity on the fundamental group is the usual normal-base
-dense-open theorem (SGA 1, Exp. IX; Stacks, §58.11). -/
+dense-open theorem (Stacks, Tag 0BQI, which needs no noetherian hypothesis). -/
 noncomputable section
 namespace Suzuki.GrossMonodromy
 open CategoryTheory AlgebraicGeometry Ladic Polynomial

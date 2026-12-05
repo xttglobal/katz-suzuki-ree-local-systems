@@ -53,8 +53,9 @@ lake build
 lake env lean Axioms.lean
 ```
 
-`lake build` compiles the {{MODULES}} modules of the libraries `KatzSuzukiRee` (version 1) and `Full`
-(version 2) on top of Mathlib; {{BUILDTIME}}. `Axioms.lean` is not part of the default target; it
+`lake build` compiles the 3,666 modules of the libraries `KatzSuzukiRee` (version 1) and `Full`
+(version 2) on top of Mathlib; expect an hour or more on
+eight cores. `Axioms.lean` is not part of the default target; it
 imports both libraries and prints the axioms used by every declaration in the tables below. To replay
 every module's proofs in the Lean kernel after the build, run
 

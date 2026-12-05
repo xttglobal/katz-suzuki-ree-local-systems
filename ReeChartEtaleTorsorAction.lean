@@ -53,7 +53,7 @@ abbrev FiniteCyclicActionClass (ℓ r : ℕ) (B : Type) [CommRing B] :=
 /-- The functorial finite-torsor interpretation of H¹ on affine schemes.
 The image consists of the torsors within all finite étale cyclic actions.
 The two required properties are faithfulness on classes and the usual
-scheme pullback law (Stacks 03AG, 03RV and 099R). -/
+scheme pullback law (Stacks 03AJ in 03AG, 03RV and 099W). -/
 structure FiniteCyclicAffineTorsorRealization (ℓ r : ℕ) [Fact ℓ.Prime] where
   cover : ∀ (B : Type) [CommRing B], ((ellAdicFiniteConstantSystem (Spec (.of B)) ℓ).obj (op r)).H 1 →
     FiniteCyclicActionClass ℓ r B

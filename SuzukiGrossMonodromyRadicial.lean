@@ -92,7 +92,7 @@ theorem laurentFrobeniusFactors (n : ℕ) (κ : kˣ) :
 surjective radicial affine morphism. The two Frobenius factorizations
 imply those hypotheses, since the kernel is nil and every element
 of the target has a power of characteristic exponent in the image.
-Stacks, Tags 0BAM and 04DY. -/
+Stacks, Prop. 58.8.4 (Tag 0BQN), with Tag 04DZ for the universal-homeomorphism criterion. -/
 def FrobeniusFactorEtaleInvariance : Prop :=
   ∀ {A B : Type} [CommRing A] [CommRing B] (p : ℕ) [Fact p.Prime] [CharP A p] [CharP B p]
     (n : ℕ) (f : A →+* B) (g : B →+* A),

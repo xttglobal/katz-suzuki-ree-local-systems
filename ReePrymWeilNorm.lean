@@ -47,7 +47,8 @@ theorem rationalTateHom_nsmul_id {A : Type*} [AddCommGroup A] (d : ℕ) :
 /-- Finite dominant maps of normal proper pointed function curves have
 a norm on the geometric Picard groups. Its composite with pullback is
 multiplication by the positive degree, and it commutes with extension of
-constants. Stacks, Tags 0BCX and 0BD2 (line-bundle norm and base change). -/
+constants. Stacks, Lemma 31.18.2 (Tag 0BCY) and Lemma 31.18.6 (Tag 0BD2)
+(line-bundle norm and base change). -/
 def CurvePicardNormTheorem : Prop :=
   ∀ (k L L' : Type) [Field k] [Fintype k] [CharP k 3]
     [Field L] [Algebra (RatFunc k) L] [FiniteDimensional (RatFunc k) L] [Algebra.IsSeparable (RatFunc k) L]

@@ -14,7 +14,7 @@ open AlgebraicGeometry CategoryTheory Ladic
 
 /-- Finiteness of proper cohomology with finite constant coefficients. Apply
 constructibility of the proper direct image over a geometric point (Stacks
-Project, Tag 0GL0), and the étale–pro-étale comparison (Tag 099R). -/
+Project, Tag 0GL0), and the étale–pro-étale comparison (Tag 099W). -/
 def ProperFiniteHOne (ℓ : ℕ) [Fact ℓ.Prime] : Prop :=
   ∀ {L : Type} [Field L] [IsAlgClosed L] [NeZero (ℓ : L)] {P : Scheme.{0}}
     (p : P ⟶ Spec (.of L)) [IsProper p] (r : ℕ), Finite (ellAdicFiniteHOne P ℓ r)

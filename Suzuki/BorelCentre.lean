@@ -16,7 +16,7 @@ Borel group on it, and the fact that the tame torus acts transitively on the
 nonzero central elements, because `t ↦ t^(h+1)` is a bijection of `𝔽_q^*`.
 
 These are the inputs to the character computation in
-`BorelCharacterTheory.lean`, which is ledger row 19.
+`BorelCharacterTheory.lean`.
 -/
 
 namespace Suzuki

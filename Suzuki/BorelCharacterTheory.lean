@@ -8,7 +8,7 @@ public import Mathlib.RepresentationTheory.Character
 
 @[expose] public section
 
-/-! **Ledger row 19: the character theory of the Borel group.**
+/-! **The character theory of the Borel group.**
 
 Let `E` be an algebraically closed field of characteristic zero and let `V` be a
 faithful irreducible `E[B]`-module of dimension `D = h(q-1)`, where

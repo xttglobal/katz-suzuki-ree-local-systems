@@ -20,8 +20,8 @@ infinity chart as jointly covering open subschemes.
 
 This is classical affine scheme gluing. The phase and its published
 attribution are those of ReeInfinityChart. The localization and scheme
-pushout arguments use the Mathlib constructions. Smoothness at infinity
-and properness require further proofs.
+pushout arguments use the Mathlib constructions. Smoothness and
+properness are proved in ReeCurveSmooth (`gluedStructure_smooth_proper`).
 -/
 
 namespace Ree.InfinityChart

@@ -27,7 +27,8 @@ def AffineGeometricFundamentalExactness : Prop :=
 
 /-- Existence of étale paths on a connected scheme, including pairs
 of geometric points whose algebraically closed fields differ.
-SGA 1, Exposé V, Théorème 4.1. -/
+Stacks, Tag 0BNB (Galois category), with Tags 0BN4 and 0BMV (fibre
+functors are isomorphic); SGA 1, Exposé V, §5. -/
 def ConnectedGeometricPointPaths : Prop :=
   ∀ {X : Scheme} [ConnectedSpace X] {K L : Type} [Field K] [IsAlgClosed K] [Field L] [IsAlgClosed L]
     (x : Spec (.of K) ⟶ X) (y : Spec (.of L) ⟶ X),

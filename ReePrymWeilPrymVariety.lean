@@ -37,7 +37,8 @@ structure GeometricNormPresentation where
 
 /-- Existence of the Picard varieties, their finite-map norm, and the
 neutral reduced component of its kernel over the perfect ground field.
-Mumford, Prym varieties I, §§1–3; Stacks, Tags 0B9R, 0BCX, and 0BD2.
+Mumford, Prym varieties I, §§1–3; Milne, Jacobian Varieties, §1 (a finite
+ground field with a rational point); Stacks, Tags 0BCY and 0BD2.
 Only the consequences for the geometric points of the associated group
 schemes enter the Tate module comparison. -/
 def CurvePrymRepresentability : Prop :=
